@@ -118,6 +118,7 @@ POST /d/status
     "inviteeReward": 0
   }
 }
+```
 
 `goLive` is a timestamp (milliseconds since 1/1/1970 GMT) indicated the current plan for the "go live" date.  If that date has passed, the client should assume that the network is now live, but that the user is in the waiting list to join.
 
