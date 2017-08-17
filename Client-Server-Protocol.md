@@ -16,7 +16,7 @@ private key corresponding to the user's public key.
 
 The first service that every client must use is user registration.  This identifies the user
 to the service.  No other personal identification information is provided as part of this
-registration.  There is no other password, user name, handle, etc.  
+registration.  There is no other password, user name, handle, etc.
 
 ```json
 POST /d/register-user
@@ -64,7 +64,7 @@ The response is JSON encoded.
 
 `errorMessage` will be present is `success` is false, describing the problem.
 
-`status` contains information about the current user and is consistent with what the response from requesting status.  See below.
+`status` contains information about the current user and is consistent with what the response from requesting account status.  See below.
 
 ## IOS Device Registration
 
@@ -89,12 +89,12 @@ POST /d/register-ios-device
 }
 ```
 
-## Status
+## Account Status
 
 The client can poll occasionally for status updates.  This same status information is returned when first registering as well.
 
 ```json
-POST /d/status
+POST /d/account-status
 {
   "version": 1,
   "details": {
