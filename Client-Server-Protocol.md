@@ -8,7 +8,7 @@ Users in this network are identified based on an RSA public/private key pair.  W
 the client sends the user's public key.  The user is then identified uniquely based on their
 _address_ which is a base64-encoded representation of the last 160 bits of the public key.
 
-All REST calls are authenticated using an RSA signature across the _details_ portion of the 
+All REST calls are authenticated using an RS256 signature across the _details_ portion of the 
 request (transferred as a hex string).  The server can thereby confirm that the client owns the
 private key corresponding to the user's public key.
 
@@ -56,7 +56,7 @@ POST /d/register-user
 
 `timestamp` is the number of milliseconds since midnight 1/1/1970 GMT.
 
-`signature` is the hex string representation of an RSA signature over the UTF-8 JSON stringified representation of the `details` using the private key associated with the public key provided.
+`signature` is the hex string representation of an RS256 signature over the UTF-8 JSON stringified representation of the `details` using the private key associated with the public key provided.
 
 The response is JSON encoded.
 
