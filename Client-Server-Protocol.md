@@ -135,3 +135,108 @@ POST /d/account-status
 `inviterRewards` is the total number of tokens that this user has been rewarded because of other users that have registered using this user's invite code.
 
 `inviteeRewards` is the number of tokens that have been rewarded to this user at registrations for using an invite code provided by someone else.
+
+## Update Identity
+
+The user must have an identity before they will be allowed to post cards.  The identity consists of their name and a
+handle (similar to a Twitter handle).  They can pick any handle (containing letter followed by letters, digits and underscores)
+as long as it is unique.
+
+```json
+POST /d/update-identity
+{
+  "version": 1,
+  "details": {
+    "address": "mtgVE3tOIX0eEy2Qi63G9C1Eu8c=",
+    "name": "Peter Piper",
+    "handle": "ppiper",
+    "timestamp": 1503013701214
+  },
+  "signature": "MEUCIHavOwH7Ku8Q43En85C0qznkBpLDiouQv3lL06ccCMwmAiEAuzNx_GqlWxZT5SD7di8a8-LqyK4S-7ekBTXcvPT7TS4"
+}
+
+200 OK
+{
+  "success": true
+}
+```
+
+## Post Card
+
+To post a new card, the client sends the text for that card and will receive back a unique ID that has been
+assigned to that card.
+
+```json
+POST /d/post-card
+{
+  "version": 1,
+  "details": {
+    "address": "mtgVE3tOIX0eEy2Qi63G9C1Eu8c=",
+    "text": "hello world!",
+    "timestamp": 1503013701250
+  },
+  "signature": "MEYCIQCnozLdV9XSIwEWjwhzEg-KIMp5EnyrF4R51WfQAaThkwIhAPISEc2LBUbHkJ13q7y3Isuc0r1IPMIl0HNcRPzpi1gB"
+}
+
+200 OK
+{
+  "success": true,
+  "cardId": "b2e3d497-9d30-4137-a1b6-3ffadb9015c4"
+}
+```
+
+## Fetch Feed
+
+The user can fetch their feed by issuing a feed request and is able to use paramters to control which part of the
+feed is to be returned.
+
+```json
+POST /d/feed
+{
+  "version": 1,
+  "details": {
+    "address": "mtgVE3tOIX0eEy2Qi63G9C1Eu8c=",
+    "beforeCardId": "cbcc17e6-6da1-41b3-bcce-b34a0f57f59b",
+    "afterCardId": "da46c430-494b-4e4e-adbf-e1b7caec95e0",
+    "maxCount": 5,
+    "timestamp": 1503013701276
+  },
+  "signature": "MEUCIBFkAzLru--jbAzC485v-sOzYUoo-qLwPWdVvlS4iIuBAiEAwSr_qZCyNyVy0kjzvdioywFkCrM7SlOCmFdTmaRHX70"
+}
+
+200 OK
+{
+  "success": true,
+  "cards": [
+    {
+      "id": "da46c430-494b-4e4e-adbf-e1b7caec95e0",
+      "at": 1503013711649,
+      "by": {
+        "address": "mtgVE3tOIX0eEy2Qi63G9C1Eu8c=",
+        "handle": "ppiper",
+        "name": "Peter Piper"
+      },
+      "text": "Me, too!"
+    },
+    {
+      "id": "b2e3d497-9d30-4137-a1b6-3ffadb9015c4",
+      "at": 1503013701268,
+      "by": {
+        "address": "mtgVE3tOIX0eEy2Qi63G9C1Eu8c=",
+        "handle": "jflanagan",
+        "name": "Jim Flanagan"
+      },
+      "text": "I love this new network!"
+    }
+  ]
+}
+```
+
+`beforeCardId` is optional.  If provided, only cards that come before this card in the feed will be returned.
+If omitted, then the first card returned, if any, will be the latest card posted.
+
+`afterCardId` is optional.  If provided, only cards that come after this card in the feed will be returned.
+
+`maxCount` limits the number of cards returned.  In no case will more than 100 cards be returned in a single response.
+
+The client can "page" by repeated calls, using the `id` in the last card returned in the `beforeCardId` of the next call.
